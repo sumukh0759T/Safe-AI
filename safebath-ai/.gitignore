@@ -35,3 +35,4 @@ firmware/tof_thermal_voice_node/Module5Credentials.local.h
 
 # keep directory structure
 !**/.gitkeep
+**/Module4Credentials.h

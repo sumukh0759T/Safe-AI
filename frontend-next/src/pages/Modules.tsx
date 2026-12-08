@@ -2,8 +2,9 @@ import { visibleTelemetry } from '../privacy';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { modules } from '../domain';
 import { useData } from '../store';
-import { Acoustic, Pressure, Radar, Thermal, ToF, Water } from '../components/sensors';
+import { Pressure, Radar, Thermal, ToF, Water } from '../components/sensors';
 import { Badge, Card, Chart, Measure, PageHeading, Stat, download } from '../components/ui';
+import Module4Console from '../components/Module4Console';
 export default function Modules() {
   const { id } = useParams();
   const s = useData();
@@ -22,6 +23,7 @@ export default function Modules() {
             : f.acoustic === 'unavailable'
               ? 'offline'
               : f.quality;
+  if (m.id === 4) return <Module4Console />;
   return (
     <>
       <PageHeading
@@ -141,30 +143,6 @@ export default function Modules() {
             </Card>
           </>
         )}
-        {m.id === 4 && (
-          <>
-            <Acoustic frame={f} />
-            <Card title="Audio pipeline">
-              <div className="pipeline vertical">
-                {[
-                  'INMP441 capture (planned)',
-                  'Speech recognition (scripted)',
-                  'Context retrieval (simulated)',
-                  'Assistant response (text only)',
-                  'PCM5102A → PAM8610 (planned)',
-                ].map((v) => (
-                  <span key={v}>{v}</span>
-                ))}
-              </div>
-              <p>
-                Privacy: {s.muted ? 'muted' : 'simulated listening permitted'} · No actual capture.
-              </p>
-              <Link className="text-link" to="/admin/conversation">
-                Open conversation studio →
-              </Link>
-            </Card>
-          </>
-        )}
         {m.id === 5 && (
           <>
             <ToF frame={f} />
@@ -252,9 +230,7 @@ export default function Modules() {
                       ? f.motion
                       : m.id === 3
                         ? { gas: f.gas, optical: moduleQuality === 'valid' ? f.optical : null }
-                        : m.id === 4
-                          ? f.waveform
-                          : { tof: f.tof, thermal: f.thermal },
+                        : { tof: f.tof, thermal: f.thermal },
                 processed:
                   m.id === 1
                     ? f.cop

@@ -186,7 +186,7 @@ export const telemetrySchema = z.object({
   risk: riskSchema,
   gateway: gatewaySchema,
   gsm: z.boolean(),
-  predictions: z.array(predictionSchema).length(13),
+  predictions: z.array(predictionSchema).length(17),
 });
 export const contractSchemas = {
   device: deviceSchema,

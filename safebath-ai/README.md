@@ -10,6 +10,20 @@ check-in round out the system.
 ## Repo layout
 
 ```
+SafeBath AI repository includes a separate `frontend-next/` React preview plus
+the `safebath-ai/` edge backend and ESP32 firmware. Module 4's revised audio
+architecture and development steps are documented in the repository-root
+[`MODULE_4_ARCHITECTURE.md`](../MODULE_4_ARCHITECTURE.md),
+[`MODULE_4_WIRING.md`](../MODULE_4_WIRING.md),
+[`RASPBERRY_PI_SETUP.md`](../RASPBERRY_PI_SETUP.md), and
+[`REALTIME_AI_SETUP.md`](../REALTIME_AI_SETUP.md).
+
+The Module 4 audio gateway is registered in the existing API entrypoint. It
+requires WSS, explicit dashboard/device credentials, and activation; continuous
+audio is not stored. Run it through the existing backend service rather than
+starting a second API server.
+
+```text
 safebath-ai/
   data/          raw/ synthetic/ real/        (generated + fetched datasets)
   datasets/      fetch scripts + procedural generators

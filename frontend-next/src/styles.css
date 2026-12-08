@@ -2586,3 +2586,40 @@ nav a {
     hsl(-7 65% 52%)
   );
 }
+.audio-live-wave {
+  display: block;
+  width: 100%;
+  height: 130px;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: repeating-linear-gradient(0deg, transparent 0 24px, var(--border) 25px 26px);
+}
+.m4-spectrogram {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(3px, 1fr));
+  grid-template-rows: repeat(40, 4px);
+  align-content: end;
+  gap: 2px;
+  min-height: 240px;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.m4-spectrogram i {
+  min-width: 3px;
+  border-radius: 1px;
+}
+.check-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  max-width: 760px;
+  margin: 14px 0;
+}
+.check-line input {
+  width: auto;
+  margin-top: 3px;
+}

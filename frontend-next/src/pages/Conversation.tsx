@@ -30,6 +30,30 @@ export default function Conversation() {
         manual emergency workflow. Enable audio preference in the fictional care profile to preview
         the unmuted state.
       </div>
+      <Card title="Voice assistant availability" subtitle="Healthcare view · privacy filtered">
+        <div className="stats three">
+          <Stat
+            label="Live voice service"
+            value="Not connected to this care view"
+            detail="Availability is not confirmed by this prototype"
+          />
+          <Stat
+            label="Active live conversation"
+            value="Unknown"
+            detail="No live session state is shared here"
+          />
+          <Stat
+            label="Emotion / distress estimate"
+            value="Not available"
+            detail="No clinical interpretation"
+          />
+        </div>
+        <p>
+          Explicit assistance requests and verified emergencies remain part of the deterministic
+          incident workflow. Live audio and continuous transcripts are not shown in this healthcare
+          workspace.
+        </p>
+      </Card>
       <div className="conversation-layout">
         <Card title="Assistant session" subtitle={c.id} action={<Badge>{c.status}</Badge>}>
           <div className={`assistant-visual ${s.muted ? 'muted' : ''}`}>

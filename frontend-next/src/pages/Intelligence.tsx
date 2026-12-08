@@ -18,10 +18,10 @@ export default function Intelligence() {
       <PageHeading
         eyebrow="AI INTELLIGENCE CENTRE"
         title="Intelligence you can inspect."
-        description="Thirteen independent planned components. Scripted outputs, explicit limits and no invented model performance."
+        description="Independent planned components across all hardware modules. Scripted outputs, explicit limits and no invented model performance."
       />
       <div className="stats four">
-        <Stat label="Planned components" value="13" />
+        <Stat label="Planned components" value={s.frame.predictions.length} />
         <Stat label="Trained in this rebuild" value="0" />
         <Stat label="Real evaluations" value="0" />
         <Stat

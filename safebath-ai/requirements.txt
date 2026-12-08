@@ -7,6 +7,7 @@
 
 fastapi
 uvicorn
+websockets>=14,<16
 "pydantic>=2"
 httpx
 requests

@@ -36,6 +36,22 @@ test('care routes, themes, offline state and screenshots', async ({ page }) => {
   await expect(page.getByText('Occupancy unknown')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('Module 4 live console requires credentials and explicit audio consent', async ({ page }) => {
+  await login(page, 'admin');
+  await page.goto('/#/admin/modules/4');
+  await expect(page.getByRole('heading', { name: 'Microphone & voice workspace' })).toBeVisible();
+  await page.getByRole('button', { name: 'Connect', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('Enter the gateway diagnostic token');
+  await page.getByLabel('Gateway diagnostic token').fill('test-token');
+  await expect(page.getByRole('button', { name: 'Start AI conversation' })).toBeDisabled();
+  await expect(page.getByText(/Half-duplex development mode/)).toBeVisible();
+  await expect(
+    page.getByLabel(/separately consent to acoustic feature and emotion processing/),
+  ).toBeVisible();
+  await page.getByLabel(/I consent to this temporary AI audio test/).check();
+  await expect(page.getByRole('button', { name: 'Start AI conversation' })).toBeDisabled();
+});
 test('device registration, editing, calibration and all administrator routes', async ({ page }) => {
   await login(page, 'admin');
   await page.goto('/#/admin/devices');

@@ -291,8 +291,19 @@ export const modules: SensorModule[] = [
     id: 4,
     name: 'Voice & acoustics',
     purpose: 'Sensor-aware assistance and emergency verification.',
-    sensors: ['INMP441 I2S microphone', 'PCM5102A DAC', 'PAM8610 + speaker'],
-    models: ['Acoustic classification', 'Speech recognition', 'Conversational intelligence'],
+    sensors: [
+      'INMP441 I2S microphone · SD GPIO33 / SCK GPIO32 / WS GPIO25',
+      'Browser audio output · laptop speaker',
+    ],
+    models: [
+      'Speech recognition',
+      'Conversational intelligence',
+      'Speech generation',
+      'Speech emotion recognition',
+      'Acoustic event recognition',
+      'Voice activity detection',
+      'Emergency intent recognition',
+    ],
   },
   {
     id: 5,

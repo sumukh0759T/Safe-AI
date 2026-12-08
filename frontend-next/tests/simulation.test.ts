@@ -210,9 +210,10 @@ describe('provider lifecycle and validation', () => {
   });
   it('keeps independent algorithms specific to their own evidence', () => {
     const f = generateFrame('High water temperature', 20);
-    expect(f.predictions[10].prediction).toBe('unsafe temperature');
+    expect(f.predictions[14].prediction).toBe('unsafe temperature');
     expect(f.predictions[0].prediction).toBe('distributed load');
-    expect(f.predictions[5].prediction).toBe('background');
+    expect(f.predictions[8].prediction).toBe('unknown · not inferred in simulation');
+    expect(f.predictions[9].prediction).toBe('unknown · not classified in simulation');
   });
   it('redacts physiological values from export without changing original data', () => {
     const f = generateFrame('Voluntary measurement', 12),

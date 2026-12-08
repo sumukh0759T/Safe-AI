@@ -16,9 +16,13 @@ export const modelNames = [
   'Environmental anomaly',
   'PPG quality',
   'Physiological baseline',
-  'Acoustic classification',
   'Speech recognition',
   'Conversational intelligence',
+  'Speech generation',
+  'Speech emotion recognition',
+  'Acoustic event recognition',
+  'Voice activity detection',
+  'Emergency intent recognition',
   'Posture classification',
   'Thermal activity',
   'Water anomaly',
@@ -32,8 +36,12 @@ const inputs = [
   ['MAX3010x'],
   ['MAX3010x', 'profile'],
   ['INMP441'],
-  ['INMP441'],
   ['transcript', 'sensor context'],
+  ['AI response text'],
+  ['INMP441 acoustic features'],
+  ['INMP441 acoustic features'],
+  ['INMP441 PCM'],
+  ['explicit speech and sensor evidence'],
   ['VL53L1X × 3'],
   ['AMG8833'],
   ['flow', 'DS18B20'],
@@ -209,9 +217,13 @@ export function generateFrame(scenario: Scenario, tick: number, location = 'Suit
     env ? 'environmental anomaly' : 'relative baseline',
     measuring && tick >= 8 ? 'valid contact' : 'no valid contact',
     measuring && tick >= 8 ? 'within fictional baseline' : 'insufficient measurement',
-    fall && tick < 14 ? 'impact-like' : help ? 'speech' : 'background',
     help ? 'help phrase' : fall && tick >= 18 ? 'no meaningful response' : 'no emergency phrase',
     help ? 'request assistance' : fall ? 'verification dialogue' : 'available for guidance',
+    'no generated speech · simulated',
+    'unknown · not inferred in simulation',
+    'unknown · not classified in simulation',
+    'inactive · simulated',
+    help ? 'explicit simulated help request' : 'no explicit request',
     posture,
     empty ? 'no warm region' : fall ? 'low-level warm region' : 'warm region moving',
     hot
@@ -230,12 +242,34 @@ export function generateFrame(scenario: Scenario, tick: number, location = 'Suit
     features: [
       'quality',
       'timestamp',
-      i === 8 ? 'three independent distances' : 'bounded temporal features',
+      i === 12 ? 'three independent distances' : 'bounded temporal features',
     ],
     outputs:
-      i === 8
+      i === 12
         ? ['standing', 'bending', 'crouching', 'possible floor-level', 'unknown']
-        : ['nominal', 'anomaly', 'unknown'],
+        : i === 5
+          ? ['recognized words', 'unknown', 'unavailable']
+          : i === 6
+            ? ['contextual response', 'assistance question', 'unavailable']
+            : i === 7
+              ? ['streaming speech audio', 'cancelled', 'unavailable']
+              : i === 8
+                ? ['unknown', 'insufficient speech', 'poor signal', 'model unavailable']
+                : i === 9
+                  ? [
+                      'speech',
+                      'running water',
+                      'background noise',
+                      'impact',
+                      'possible screaming',
+                      'silence',
+                      'unknown',
+                    ]
+                  : i === 10
+                    ? ['speech active', 'inactive', 'uncertain']
+                    : i === 11
+                      ? ['explicit help request', 'verification response', 'no request', 'unknown']
+                      : ['nominal', 'anomaly', 'unknown'],
     prediction: disconnected ? 'unavailable' : results[i],
     confidence: null,
     latencyMs: disconnected ? 0 : 4 + i * 3,
