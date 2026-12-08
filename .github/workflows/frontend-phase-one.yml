@@ -1,0 +1,30 @@
+name: Phase 1 frontend
+on:
+  pull_request:
+    paths: ['frontend-next/**', '.github/workflows/frontend-phase-one.yml']
+  push:
+    branches: ['codex/safebath-frontend-rebuild']
+    paths: ['frontend-next/**', '.github/workflows/frontend-phase-one.yml']
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend-next
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend-next/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chrome
+      - run: npm run test:browser
